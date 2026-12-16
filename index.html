@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SLVX Superliquidity Field — Demon 0 Venturi Signal Feed</title>
+<style>
+  :root { --bg:#080c14; --card:#101726; --border:#1e2b45; --text:#e6edf7; --muted:#8b9bb4; --green:#22c55e; --cyan:#38bdf8; --amber:#f59e0b; }
+  body { margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--bg); color:var(--text); padding:24px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; color:var(--cyan); }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .val { font-size:18px; font-weight:700; margin-top:6px; }
+  .green { color:var(--green); } .cyan { color:var(--cyan); } .amber { color:var(--amber); }
+  pre { background:#05080f; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:12px; color:#cbd5e1; }
+  a { color:var(--cyan); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SLVX Superliquidity Field — Demon 0 Venturi Feed</h1>
+  <div class="sub">Arbitrum One (chainId 42161) · Negentropic Liquidity Signal &amp; 1inch LOP v4 Arbitrage Window · <a href="./signal.json" target="_blank">signal.json</a></div>
+  <div class="grid" id="metrics">Loading live telemetry...</div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="lbl">Quickstart Python Client (0 dependencies)</div>
+    <pre>import json, urllib.request
+sig = json.loads(urllib.request.urlopen("https://kvarengi.github.io/slvx-signal-feed/signal.json").read())
+print(sig["signal"]["valve_state"], sig["signal"]["arb_window_bps"], sig["oneinch_lop_v4_order"]["order_hash"])</pre>
+  </div>
+  <div class="card">
+    <div class="lbl">Live JSON Payload</div>
+    <pre id="raw">Loading...</pre>
+  </div>
+</div>
+<script>
+fetch('./signal.json?t=' + Date.now()).then(r => r.json()).then(d => {
+  const s = d.signal, o = d.oneinch_lop_v4_order;
+  document.getElementById('metrics').innerHTML = `
+    <div class="card"><div class="lbl">Demon 0 Valve</div><div class="val green">${s.valve_state} (${(s.valve_open*100).toFixed(1)}%)</div></div>
+    <div class="card"><div class="lbl">Field Potential Φ_SL</div><div class="val cyan">${s.phi_sl}</div></div>
+    <div class="card"><div class="lbl">Market A (SLVXPool)</div><div class="val">$${s.market_a_spot_usdc}</div></div>
+    <div class="card"><div class="lbl">Market B (1inch LOP)</div><div class="val amber">$${s.market_b_1inch_target_usdc} (${s.arb_window_bps} bps)</div></div>
+    <div class="card"><div class="lbl">Oseledec Stability</div><div class="val green">${s.oseledec_stable ? 'STABLE' : 'DAMPING'}</div></div>
+    <div class="card"><div class="lbl">1inch Tranche (0 Maker Gas)</div><div class="val">${o.tranche_usdc} USDC / ${o.tranche_slvx} SLVX</div></div>
+  `;
+  document.getElementById('raw').textContent = JSON.stringify(d, null, 2);
+});
+</script>
+</body>
+</html>

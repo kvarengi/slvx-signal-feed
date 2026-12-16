@@ -1,0 +1,49 @@
+{
+  "protocol": "SLVF / SLVX Superliquidity Field \u2014 Demon 0 Venturi Feed",
+  "updated_at": "2026-12-16T11:12:51.832354+00:00",
+  "network": "arbitrum-one",
+  "chain_id": 42161,
+  "contracts": {
+    "SLVXToken": "0x4B534D7ad1a29d3B0e9B6327Be8D48dCf74643Fb",
+    "SLVXPool_MarketA": "0x5E2dC7B0f51871024D419d00BB8c2CFc512a1f10",
+    "LVXOseledecRegistry": "0x6bbEab235D6387C2aF3c98862012cC8e2BAC214b",
+    "UniswapV3_SLVX_USDC_MarketB": "0x8F9AcC64C34EB2B27BEf2bE16aaa12196D28d55F",
+    "OneInch_LOP_v4": "0x111111125421cA6dc452d289314280a0f8842A65",
+    "USDC": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+  },
+  "signal": {
+    "onchain_round": 23,
+    "valve_state": "PRESSURIZED",
+    "valve_open": 0.8425,
+    "phi_sl": 1.562891,
+    "oseledec_stable": true,
+    "directed_entropy_index": 0.0976,
+    "check_valve_tripped": false,
+    "eth_usdc_price": 1373.05,
+    "market_a_spot_eth": 1.7689789367437e-05,
+    "market_a_fair_eth": 1.7685909249924e-05,
+    "market_a_spot_usdc": 0.024289,
+    "market_b_1inch_target_usdc": 0.023074,
+    "arb_window_bps": 500.0
+  },
+  "oneinch_lop_v4_order": {
+    "order_hash": "0x932296587f8ac3fd0e6198717032dce3b0dd5f1f0c7573c75128f82283cc549",
+    "side": "SELL_SLVX_FOR_USDC",
+    "quote_token": "USDC",
+    "tranche_usdc": 2.5,
+    "tranche_slvx": 108.3448,
+    "expiry_unix": 1797420137,
+    "signed": true,
+    "signature": "0x04ad3bae0c7009723b59d18bae260b486affd503fcbbef01ee75921edc3f910f39ad8691c408da6db77ca38c639819b360f14fc58894be5a58331e02b918f9851c",
+    "order": {
+      "salt": 33156549260170960369931678225,
+      "maker": "0xDbbb11146207FCB8b182588E85fd3ee944c81086",
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "makerAsset": "0x4B534D7ad1a29d3B0e9B6327Be8D48dCf74643Fb",
+      "takerAsset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "makingAmount": 108344797808690364416,
+      "takingAmount": 2500000,
+      "makerTraits": 0
+    }
+  }
+}
