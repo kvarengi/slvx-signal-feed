@@ -1,6 +1,6 @@
 {
   "protocol": "SLVF / SLVX Superliquidity Field \u2014 Demon 0 Venturi Feed",
-  "updated_at": "2026-12-16T11:12:51.832354+00:00",
+  "updated_at": "2026-12-20T10:34:16.429833+00:00",
   "network": "arbitrum-one",
   "chain_id": 42161,
   "contracts": {
@@ -12,19 +12,22 @@
     "USDC": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
   },
   "signal": {
-    "onchain_round": 23,
+    "onchain_round": 550,
     "valve_state": "PRESSURIZED",
     "valve_open": 0.8425,
     "phi_sl": 1.562891,
     "oseledec_stable": true,
     "directed_entropy_index": 0.0976,
     "check_valve_tripped": false,
-    "eth_usdc_price": 1373.05,
+    "eth_usdc_price": 1550.82,
     "market_a_spot_eth": 1.7689789367437e-05,
     "market_a_fair_eth": 1.7685909249924e-05,
-    "market_a_spot_usdc": 0.024289,
-    "market_b_1inch_target_usdc": 0.023074,
-    "arb_window_bps": 500.0
+    "market_a_spot_usdc": 0.04880349,
+    "market_b_1inch_target_usdc": 0.04254832,
+    "arb_window_bps": 200.0,
+    "camelot_spot_usdc": 0.04367303,
+    "univ3_spot_usdc": 0.04341665,
+    "shannon_s_crit_pct": 9.8371
   },
   "oneinch_lop_v4_order": {
     "order_hash": "0x932296587f8ac3fd0e6198717032dce3b0dd5f1f0c7573c75128f82283cc549",
@@ -45,5 +48,74 @@
       "takingAmount": 2500000,
       "makerTraits": 0
     }
-  }
+  },
+  "active_lop_dutch_order": {
+    "order_hash": "0xc8f3c5ddaf23a400f59462d8d244c860de6c967863b18c397ff7f9c36e4dd8da",
+    "order": {
+      "salt": 33162879057485692614084112168,
+      "maker": "0xDbbb11146207FCB8b182588E85fd3ee944c81086",
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "makerAsset": "0x4B534D7ad1a29d3B0e9B6327Be8D48dCf74643Fb",
+      "takerAsset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "makingAmount": 58756728341987040101,
+      "takingAmount": 2500000,
+      "makerTraits": 0
+    },
+    "signature": "0x9ea39cfede0ffe156796ab0e558c762e18ced0b25c967c4347897645a3e290d95788326fb11051a2b64c9f23ada0ec7c68e866e21e243b23c2188699ef10d3131b",
+    "signed": true,
+    "side": "SELL_SLVX_FOR_USDC",
+    "quote_token": "USDC",
+    "tranche_usdc": 2.5,
+    "tranche_slvx": 58.75672834,
+    "signal_watermark": "040101",
+    "target_usdc_per_slvx": 0.04254832,
+    "step_idx": 0,
+    "discount_pct": 2.0,
+    "s_crit_shannon_pct": 9.8371,
+    "expiry_unix": 1797763276,
+    "round_id": 550,
+    "gas_cost_maker_eth": 0.0
+  },
+  "lop_dutch_ladder_preview": [
+    {
+      "step_idx": 0,
+      "discount_pct": 2.0,
+      "target_usdc_per_slvx": 0.04254832,
+      "tranche_slvx": 58.75672834,
+      "order_hash": "0xc8f3c5ddaf23a400f59462d8d244c860de6c967863b18c397ff7f9c36e4dd8da",
+      "signal_watermark": "040101"
+    },
+    {
+      "step_idx": 1,
+      "discount_pct": 5.0,
+      "target_usdc_per_slvx": 0.04124582,
+      "tranche_slvx": 60.61220397,
+      "order_hash": "0x99a0ccb2c69bcd0087e3d124cd1526f77805958712641f193aa816ca39af86e5",
+      "signal_watermark": "040201"
+    },
+    {
+      "step_idx": 2,
+      "discount_pct": 8.0,
+      "target_usdc_per_slvx": 0.03994332,
+      "tranche_slvx": 62.58868889,
+      "order_hash": "0xc859e1d6022a0c4fe1db8b57c15181570ab178a793618218426de6671aa11df5",
+      "signal_watermark": "040301"
+    },
+    {
+      "step_idx": 3,
+      "discount_pct": 9.84,
+      "target_usdc_per_slvx": 0.03914445,
+      "tranche_slvx": 63.86600907,
+      "order_hash": "0xd0825332ea49cf091c3a291e3673557138b1742b2a87eebcc6a19e55073eecbe",
+      "signal_watermark": "040401"
+    },
+    {
+      "step_idx": 4,
+      "discount_pct": 12.84,
+      "target_usdc_per_slvx": 0.03784195,
+      "tranche_slvx": 66.06424251,
+      "order_hash": "0xc9976dbfd81fb2bb58cc861548eac47fc90afaf2c2257c7e97e635d926293947",
+      "signal_watermark": "040501"
+    }
+  ]
 }
